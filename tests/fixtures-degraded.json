@@ -1,0 +1,19 @@
+{
+  "locale": "zh-CN",
+  "clipboard": "hello",
+  "options": {
+    "open_interval_ms": 0,
+    "engines": [
+      { "name": "百度搜索", "kind": "url", "url": "https://www.baidu.com/" }
+    ]
+  },
+  "expect": {
+    "ok": true,
+    "code": "100",
+    "opened_urls": ["https://www.baidu.com/"],
+    "data": {
+      "opened": 1,
+      "degraded": ["百度搜索"]
+    }
+  }
+}

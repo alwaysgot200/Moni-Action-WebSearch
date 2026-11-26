@@ -1,0 +1,16 @@
+{
+  "locale": "zh-CN",
+  "clipboard": "hello",
+  "open_error": "no browser",
+  "options": {
+    "open_interval_ms": 0,
+    "engines": [
+      { "name": "百度搜索", "kind": "url", "url": "https://www.baidu.com/s?wd={关键词}" }
+    ]
+  },
+  "expect": {
+    "ok": false,
+    "code": "A418_OPEN_URL_FAILED",
+    "opened_urls": []
+  }
+}

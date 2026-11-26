@@ -1,0 +1,9 @@
+{
+  "locale": "zh-CN",
+  "clipboard": "",
+  "expect": {
+    "ok": false,
+    "code": "A101_NO_TEXT",
+    "opened_urls": []
+  }
+}

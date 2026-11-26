@@ -1,0 +1,22 @@
+{
+  "locale": "zh-CN",
+  "options": {
+    "ocr_first": true,
+    "open_interval_ms": 0
+  },
+  "capture": { "width": 800, "height": 600 },
+  "ocr": ["发票", "报销单"],
+  "store": {
+    "engines.disabled": "[\"秘塔\",\"千问\",\"元宝 AI 搜索\",\"搜盘\",\"海搜\",\"云搜\",\"搜狗微信\",\"头条搜索\"]"
+  },
+  "expect": {
+    "ok": true,
+    "code": "100",
+    "opened_urls": [
+      "https://www.baidu.com/s?wd=%E5%8F%91%E7%A5%A8%20%E6%8A%A5%E9%94%80%E5%8D%95"
+    ],
+    "data": {
+      "opened": 1
+    }
+  }
+}

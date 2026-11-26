@@ -1,0 +1,21 @@
+{
+  "locale": "zh-CN",
+  "clipboard": "第一行\n第二行",
+  "options": {
+    "multi_line": "first",
+    "open_interval_ms": 0
+  },
+  "store": {
+    "engines.disabled": "[\"秘塔\",\"千问\",\"元宝 AI 搜索\",\"搜盘\",\"海搜\",\"云搜\",\"搜狗微信\",\"头条搜索\"]"
+  },
+  "expect": {
+    "ok": true,
+    "code": "100",
+    "opened_urls": [
+      "https://www.baidu.com/s?wd=%E7%AC%AC%E4%B8%80%E8%A1%8C"
+    ],
+    "data": {
+      "opened": 1
+    }
+  }
+}

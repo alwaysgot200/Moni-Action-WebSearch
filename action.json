@@ -1,0 +1,108 @@
+{
+  "schema": "moni-action-v2",
+  "id": "cb8f2882609b47d5b981412153380ba7",
+  "version": "1.0.0",
+  "display": { "key": "action.name" },
+  "type": "script",
+  "engine": { "name": "lua", "version": "5.4" },
+  "entry": "main.lua",
+  "ui": { "icon": "globe", "group": "general" },
+  "compat": {
+    "platforms": ["windows", "macos", "linux"],
+    "arch": ["any"],
+    "host": ">=1.0.20 <2.0.0"
+  },
+  "applies_to": [],
+  "permissions": [
+    "clipboard.read",
+    "clipboard.write",
+    "screen.capture",
+    "ocr.run",
+    "ui.form",
+    "store",
+    "open.url",
+    "notify"
+  ],
+  "open": {
+    "allow": [
+      "metaso.cn",
+      "www.qianwen.com",
+      "so.qq.com",
+      "www.wangpansousuo.com",
+      "haisou.cc",
+      "dash.yunso.net",
+      "www.baidu.com",
+      "weixin.sogou.com",
+      "so.toutiao.com"
+    ],
+    "allow_option": "engines"
+  },
+  "menus": [
+    { "id": "defaults", "label_key": "menu.defaults" }
+  ],
+  "settings": {
+    "pages": [
+      { "id": "basic", "label_key": "settings.page.basic" },
+      { "id": "engines", "label_key": "settings.page.engines" },
+      { "id": "about", "label_key": "settings.page.about", "type": "about" }
+    ]
+  },
+  "options": {
+    "ocr_first": {
+      "type": "boolean",
+      "default": false,
+      "page": "basic",
+      "label_key": "opt.ocr_first",
+      "help_key": "opt.ocr_first.help"
+    },
+    "multi_line": {
+      "type": "enum",
+      "values": ["all", "first"],
+      "default": "all",
+      "page": "basic",
+      "label_key": "opt.multi_line",
+      "help_key": "opt.multi_line.help"
+    },
+    "open_interval_ms": {
+      "type": "integer",
+      "default": 120,
+      "min": 0,
+      "max": 1000,
+      "page": "basic",
+      "label_key": "opt.open_interval_ms",
+      "help_key": "opt.open_interval_ms.help"
+    },
+    "max_query_chars": {
+      "type": "integer",
+      "default": 2000,
+      "min": 64,
+      "max": 8000,
+      "page": "basic",
+      "label_key": "opt.max_query_chars",
+      "help_key": "opt.max_query_chars.help"
+    },
+    "engines": {
+      "type": "records",
+      "max": 16,
+      "page": "engines",
+      "label_key": "opt.engines",
+      "help_key": "opt.engines.help",
+      "fields": {
+        "name": { "type": "string", "default": "" },
+        "kind": { "type": "enum", "values": ["url", "ai"], "default": "url" },
+        "url": { "type": "string", "default": "" }
+      },
+      "default": [
+        { "name": "秘塔", "kind": "ai", "url": "https://metaso.cn/?q={关键词}" },
+        { "name": "千问", "kind": "ai", "url": "https://www.qianwen.com/?q={关键词}" },
+        { "name": "元宝 AI 搜索", "kind": "ai", "url": "https://so.qq.com/iaimode/search?query={关键词}" },
+        { "name": "搜盘", "kind": "url", "url": "https://www.wangpansousuo.com/s/{关键词}.html" },
+        { "name": "海搜", "kind": "url", "url": "https://haisou.cc/?q={关键词}" },
+        { "name": "云搜", "kind": "url", "url": "https://dash.yunso.net/index/user/s?wd={关键词}" },
+        { "name": "百度搜索", "kind": "url", "url": "https://www.baidu.com/s?wd={关键词}" },
+        { "name": "搜狗微信", "kind": "url", "url": "https://weixin.sogou.com/weixin?type=2&query={关键词}" },
+        { "name": "头条搜索", "kind": "url", "url": "https://so.toutiao.com/search?dvpf=pc&source=input&keyword={关键词}&page_num=0&pd=synthesis" }
+      ]
+    }
+  }
+}
