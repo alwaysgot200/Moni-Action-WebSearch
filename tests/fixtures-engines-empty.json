@@ -1,0 +1,26 @@
+{
+  "locale": "zh-CN",
+  "clipboard": "hello",
+  "options": {
+    "open_interval_ms": 0,
+    "engines": []
+  },
+  "expect": {
+    "ok": true,
+    "code": "100",
+    "opened_urls": [
+      "https://metaso.cn/?q=hello",
+      "https://www.qianwen.com/?q=hello",
+      "https://so.qq.com/iaimode/search?query=hello",
+      "https://www.wangpansousuo.com/s/hello.html",
+      "https://haisou.cc/?q=hello",
+      "https://dash.yunso.net/index/user/s?wd=hello",
+      "https://www.baidu.com/s?wd=hello",
+      "https://weixin.sogou.com/weixin?type=2&query=hello",
+      "https://so.toutiao.com/search?dvpf=pc&source=input&keyword=hello&page_num=0&pd=synthesis"
+    ],
+    "data": {
+      "opened": 9
+    }
+  }
+}
