@@ -13,7 +13,7 @@ M.DEFAULTS = {
   { name = "海搜", kind = "url", url = "https://haisou.cc/?q={关键词}" },
   { name = "云搜", kind = "url", url = "https://dash.yunso.net/index/user/s?wd={关键词}" },
   { name = "百度搜索", kind = "url", url = "https://www.baidu.com/s?wd={关键词}" },
-  { name = "搜狗微信", kind = "url", url = "https://weixin.sogou.com/weixin?type=2&query={关键词}" },
+  { name = "必应", kind = "url", url = "https://cn.bing.com/search?q={关键词}" },
   { name = "头条搜索", kind = "url", url = "https://so.toutiao.com/search?dvpf=pc&source=input&keyword={关键词}&page_num=0&pd=synthesis" },
 }
 

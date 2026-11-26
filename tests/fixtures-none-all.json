@@ -5,7 +5,7 @@
     "open_interval_ms": 0
   },
   "store": {
-    "engines.disabled": "[\"秘塔\",\"千问\",\"元宝 AI 搜索\",\"搜盘\",\"海搜\",\"云搜\",\"百度搜索\",\"搜狗微信\",\"头条搜索\"]"
+    "engines.disabled": "[\"秘塔\",\"千问\",\"元宝 AI 搜索\",\"搜盘\",\"海搜\",\"云搜\",\"百度搜索\",\"必应\",\"头条搜索\"]"
   },
   "expect": {
     "ok": true,
@@ -18,7 +18,7 @@
       "https://haisou.cc/?q=hello",
       "https://dash.yunso.net/index/user/s?wd=hello",
       "https://www.baidu.com/s?wd=hello",
-      "https://weixin.sogou.com/weixin?type=2&query=hello",
+      "https://cn.bing.com/search?q=hello",
       "https://so.toutiao.com/search?dvpf=pc&source=input&keyword=hello&page_num=0&pd=synthesis"
     ],
     "data": {

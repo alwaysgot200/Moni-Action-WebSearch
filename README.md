@@ -25,7 +25,7 @@
 | 5 | 海搜 | url | `https://haisou.cc/?q={关键词}` |
 | 6 | 云搜 | url | `https://dash.yunso.net/index/user/s?wd={关键词}` |
 | 7 | 百度搜索 | url | `https://www.baidu.com/s?wd={关键词}` |
-| 8 | 搜狗微信 | url | `https://weixin.sogou.com/weixin?type=2&query={关键词}` |
+| 8 | 必应 | url | `https://cn.bing.com/search?q={关键词}` |
 | 9 | 头条搜索 | url | `https://so.toutiao.com/search?dvpf=pc&source=input&keyword={关键词}&page_num=0&pd=synthesis` |
 
 `kind` 只用于分组提示，传统引擎与 AI 引擎的运行机制完全相同。
