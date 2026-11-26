@@ -1,0 +1,11 @@
+{
+  "locale": "zh-CN",
+  "trigger": "menu",
+  "params": { "menu": "defaults" },
+  "forms": [null],
+  "expect": {
+    "ok": false,
+    "code": "A502_CANCELLED",
+    "opened_urls": []
+  }
+}

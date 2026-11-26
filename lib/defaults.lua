@@ -86,7 +86,7 @@ function M.configure()
     fail("A500_ACTION_FAILED", "error.store")
   end
   ctx.notify(ctx.t("done.saved", #selected))
-  return { ok = true, enabled = #selected }
+  return { ok = true, enabled = #selected, disabled = disabled_names }
 end
 
 return M

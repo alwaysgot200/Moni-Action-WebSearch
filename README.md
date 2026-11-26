@@ -89,17 +89,19 @@
 # 静态校验（清单/入口/语言包/打开白名单/菜单）
 moni-actions-devtools check .
 
-# 逐个重放 fixtures（剪贴板、OCR、默认全开、取消名单、降级、非法模板、全失败、{q} 别名）
+# 逐个重放 fixtures（剪贴板、OCR、默认全开、取消名单、降级、非法模板、全失败、{q} 别名、
+# 默认引擎表单的部分勾选/全不勾选/全选优先/取消）
 node tests/run-fixtures.mjs --devtools /path/to/moni-actions-devtools
 
 # 清单与语言包一致性
 node --test tests/manifest.test.mjs
 ```
 
-`run-fixtures.mjs` 会把 `expect.ok === false` 的用例（`A101_NO_TEXT`、`A418_OPEN_URL_FAILED`）
+`run-fixtures.mjs` 会把 `expect.ok === false` 的用例（`A101_NO_TEXT`、`A418_OPEN_URL_FAILED`、`A502_CANCELLED`）
 按「预期失败」处理：devtools 先校验 expect，再因动作失败退出 1，两者都满足才算通过。
 
-`ctx.ui.form` 在 devtools 中没有交互实现，右键「设置默认搜索引擎」的表单需要真实客户端验证。
+「设置默认搜索引擎」的表单由 `fixtures.forms` 队列重放（对象=提交值，`null`=取消），
+已覆盖部分勾选、全不勾选=全部启用、全选优先、取消四种路径。
 
 ## 打包与上架
 

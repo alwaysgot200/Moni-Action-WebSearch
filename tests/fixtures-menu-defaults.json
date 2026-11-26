@@ -1,0 +1,27 @@
+{
+  "locale": "zh-CN",
+  "trigger": "menu",
+  "params": { "menu": "defaults" },
+  "forms": [
+    {
+      "all": false,
+      "e1": true,
+      "e2": false,
+      "e3": false,
+      "e4": false,
+      "e5": false,
+      "e6": false,
+      "e7": true,
+      "e8": false,
+      "e9": false
+    }
+  ],
+  "expect": {
+    "ok": true,
+    "code": "100",
+    "data": {
+      "enabled": 2,
+      "disabled": ["千问", "元宝 AI 搜索", "搜盘", "海搜", "云搜", "搜狗微信", "头条搜索"]
+    }
+  }
+}
