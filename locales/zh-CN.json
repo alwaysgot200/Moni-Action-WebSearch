@@ -15,7 +15,7 @@
   "opt.engines": "搜索引擎列表",
   "opt.engines.help": "name 名称；kind 类型（url/ai，仅用于分组）；url 含 {关键词} 时直接搜索，不含时只打开首页并提示粘贴。新增域名会自动加入打开白名单。",
   "form.defaults.title": "设置默认搜索引擎",
-  "form.defaults.select_all": "全选（保存时优先；一条都不勾选 = 全部启用）",
+  "form.defaults.select_all": "全选（勾选后忽略上方选择）",
   "hint.select": "框选要搜索的文字",
   "done.summary": "已打开 {} 个搜索页，{} 个失败",
   "done.summary_degraded": "已打开 {} 个搜索页，{} 个失败，{} 个已打开首页（关键词在剪贴板）",

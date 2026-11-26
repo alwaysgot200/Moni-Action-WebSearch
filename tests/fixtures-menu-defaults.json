@@ -4,7 +4,6 @@
   "params": { "menu": "defaults" },
   "forms": [
     {
-      "all": false,
       "e1": true,
       "e2": false,
       "e3": false,

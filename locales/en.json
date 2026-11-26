@@ -15,7 +15,7 @@
   "opt.engines": "Search engines",
   "opt.engines.help": "name: display name; kind: url/ai (grouping only); url: a {关键词} placeholder searches directly, otherwise only the home page opens with a paste hint. New domains are added to the open allowlist automatically.",
   "form.defaults.title": "Set default search engines",
-  "form.defaults.select_all": "Select all (wins on save; selecting none = all enabled)",
+  "form.defaults.select_all": "Select all (ignores rows above)",
   "hint.select": "Select the text to search",
   "done.summary": "Opened {} search pages, {} failed",
   "done.summary_degraded": "Opened {} search pages, {} failed, {} opened home pages (keyword in clipboard)",

@@ -22,19 +22,15 @@ function M.configure()
   local disabled = engines.disabled_set()
   local fields = {}
   local labels = {}
-  local checked_count = 0
   for index, engine in ipairs(all) do
     local key = "e" .. index
     local checked = not disabled[engine.name]
     fields[key] = { type = "boolean", default = checked }
     -- 宿主表单直接显示动态字段名（e1/e2），labels 提供可读文本。
     labels[key] = index .. " " .. engine.name
-    if checked then
-      checked_count = checked_count + 1
-    end
   end
-  -- 键名 all 排序在最前，表单里呈现为顶部「全选」。
-  fields.all = { type = "boolean", default = checked_count == #all }
+  -- 全选默认不勾：否则「取消几个勾选」会被同时保留的全选覆盖成全部启用。
+  fields.all = { type = "boolean", default = false }
   labels.all = ctx.t("form.defaults.select_all")
 
   local submitted, values = pcall(ctx.ui.form, {
