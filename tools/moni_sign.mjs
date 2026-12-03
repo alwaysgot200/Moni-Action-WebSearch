@@ -3,10 +3,25 @@
 //   node tools/moni_sign.mjs keygen
 //   node tools/moni_sign.mjs sign path/to/pkg.zip
 //   node tools/moni_sign.mjs verify path/to/pkg.zip path/to/public.pem
-import { readFileSync, writeFileSync } from "node:fs";
+// 私钥来源（优先级）：MONI_ACTION_KEY 指定的 pem → 当前目录 moni-action-signing.pem
+// → Secrets 仓 ci/moni.env 的 MONI_ACTION_SIGNING_KEY_B64（可用 MONI_ENV_FILE 改路径）。
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { generateKeyPairSync, sign, verify } from "node:crypto";
 
 const [, , command, zipPath, publicPath] = process.argv;
+
+function privateKeyPem() {
+  if (process.env.MONI_ACTION_KEY) return readFileSync(process.env.MONI_ACTION_KEY);
+  if (existsSync("moni-action-signing.pem")) return readFileSync("moni-action-signing.pem");
+  const envFile = process.env.MONI_ENV_FILE || "d:/work/Secrets/ci/moni.env";
+  const line = existsSync(envFile)
+    ? readFileSync(envFile, "utf8")
+        .split(/\r?\n/)
+        .find((l) => l.startsWith("MONI_ACTION_SIGNING_KEY_B64="))
+    : undefined;
+  if (!line) throw new Error(`找不到签名私钥：设置 MONI_ACTION_KEY，或检查 ${envFile}`);
+  return Buffer.from(line.slice("MONI_ACTION_SIGNING_KEY_B64=".length).trim(), "base64");
+}
 
 if (command === "keygen") {
   const { privateKey, publicKey } = generateKeyPairSync("ed25519");
@@ -21,8 +36,7 @@ if (command === "keygen") {
   );
   console.log("public key (base64, 32 bytes):", raw.toString("base64"));
 } else if (command === "sign") {
-  const key = readFileSync("moni-action-signing.pem");
-  const signature = sign(null, readFileSync(zipPath), key).toString("base64");
+  const signature = sign(null, readFileSync(zipPath), privateKeyPem()).toString("base64");
   writeFileSync(`${zipPath}.sig`, signature);
   console.log(`${zipPath}.sig`);
 } else if (command === "verify") {
