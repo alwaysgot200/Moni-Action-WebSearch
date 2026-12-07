@@ -1,9 +1,19 @@
 {
   "locale": "zh-CN",
   "clipboard": "",
+  "store": {
+    "engines.disabled": "[\"秘塔\",\"千问\",\"元宝 AI 搜索\",\"搜盘\",\"海搜\",\"云搜\"]"
+  },
   "expect": {
-    "ok": false,
-    "code": "A101_NO_TEXT",
-    "opened_urls": []
+    "ok": true,
+    "code": "100",
+    "opened_urls": [
+      "https://www.baidu.com/s?wd=",
+      "https://cn.bing.com/search?q=",
+      "https://so.toutiao.com/search?dvpf=pc&source=input&keyword=&page_num=0&pd=synthesis"
+    ],
+    "data": {
+      "opened": 3
+    }
   }
 }

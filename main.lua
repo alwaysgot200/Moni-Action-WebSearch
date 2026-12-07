@@ -84,10 +84,9 @@ function run(_ctx)
     raw = from_clipboard()
   end
 
+  -- 没有文字也照常打开搜索页：空关键词直接开各引擎首页（用户明确要求），
+  -- 不把「剪贴板没字」当失败——那样用户只觉得点了没反应。
   local text = query.normalize(raw, ctx.options.multi_line, ctx.options.max_query_chars)
-  if text == "" then
-    fail("A101_NO_TEXT", "error.empty")
-  end
 
   local list = engines.enabled(ctx.options)
   if #list == 0 then
